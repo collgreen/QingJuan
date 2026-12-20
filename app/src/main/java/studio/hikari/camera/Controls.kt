@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.*
     else Row(Modifier.fillMaxSize().padding(horizontal=26.dp),Arrangement.SpaceBetween,Alignment.CenterVertically) { items.forEach { it() } }
 }
 
-@Composable internal fun TopBar(lens:Lens,settings:Boolean,timer:Boolean,vertical:Boolean,toggle:()->Unit,enabled:Boolean,
+@Composable internal fun TopBar(lens:Lens,settings:Boolean,timer:Boolean,vertical:Boolean,updateAvailable:Boolean,toggle:()->Unit,enabled:Boolean,
                                 stock:FilmStock,picking:Boolean,pick:()->Unit) {
     Bar(vertical,listOf({
         Action(if(lens.flash) "关闭闪光灯" else "打开闪光灯",lens.canFlash && enabled,{lens.flash=!lens.flash}) {
@@ -41,7 +41,10 @@ import androidx.compose.ui.unit.*
     },{
         FilmButton(stock,picking,enabled,vertical,timer,pick)
     },{
-        Action("更多设置",enabled,toggle) { for(x in listOf(5f,13f,21f)) drawCircle(if(settings) amber else paper,1.9f,Offset(x,13f)) }
+        Action(if(updateAvailable) "更多设置，有新版本" else "更多设置",enabled,toggle) {
+            for(x in listOf(5f,13f,21f)) drawCircle(if(settings) amber else paper,1.9f,Offset(x,13f))
+            if(updateAvailable) drawCircle(amber,2.8f,Offset(22f,4f))
+        }
     }))
 }
 
@@ -76,7 +79,7 @@ import androidx.compose.ui.unit.*
     }))
 }
 
-@Composable internal fun Options(beauty:Boolean,timer:Boolean,grain:Boolean,changeGrain:(Boolean)->Unit,toggleBeauty:()->Unit,toggleTimer:()->Unit,close:()->Unit) {
+@Composable internal fun Options(beauty:Boolean,timer:Boolean,grain:Boolean,updateAvailable:Boolean,checkUpdates:()->Unit,changeGrain:(Boolean)->Unit,toggleBeauty:()->Unit,toggleTimer:()->Unit,close:()->Unit) {
     var credits by remember { mutableStateOf(false) }
     if (credits) FilmCredits { credits=false }
     Box(Modifier.fillMaxSize().clickable(onClick=close),contentAlignment=Alignment.TopEnd) {
@@ -87,6 +90,11 @@ import androidx.compose.ui.unit.*
                     Text(name,color=paper,fontSize=16.sp)
                     Switch(value,{change()},colors=SwitchDefaults.colors(checkedThumbColor=ink,checkedTrackColor=amber,uncheckedTrackColor=paper.copy(.09f),uncheckedBorderColor=paper.copy(.45f),uncheckedThumbColor=paper.copy(.72f)))
                 }
+            }
+            Row(Modifier.fillMaxWidth().clickable(onClick=checkUpdates).padding(horizontal=17.dp,vertical=14.dp),
+                horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                Text(if (updateAvailable) "发现新版本" else "检查更新",color=if(updateAvailable) amber else paper,fontSize=16.sp)
+                Text("v${BuildConfig.VERSION_NAME}",color=paper.copy(.66f),fontSize=13.sp)
             }
             Text("色彩来源与许可", Modifier.fillMaxWidth().clickable { credits=true }
                 .padding(horizontal=17.dp,vertical=14.dp), color=paper.copy(alpha=.78f),fontSize=14.sp)

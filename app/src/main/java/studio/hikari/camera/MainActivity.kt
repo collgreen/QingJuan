@@ -126,13 +126,15 @@ class MainActivity : ComponentActivity() {
         val busy by photos.processing.collectAsState()
         val error by photos.error.collectAsState()
         var albumOpen by remember { mutableStateOf(false) }
+        var updateOpen by remember { mutableStateOf(false) }
+        val updateAvailable=updatePanel(foreground,updateOpen,busy>0) { updateOpen=false }
         LaunchedEffect(foreground,albumOpen) {
             if (foreground && !albumOpen) photos.refreshCover()
         }
         var blink by remember { mutableStateOf(false) }
         val scope=rememberCoroutineScope()
         val canShoot=lens.view.visibleLook.value==look && lens.rotation==rotation && !lens.exposure.applying &&
-            lens.ready && !lens.failed && !lens.shooting && !lens.changing && busy<2 && foreground && !albumOpen
+            lens.ready && !lens.failed && !lens.shooting && !lens.changing && busy<2 && foreground && !albumOpen && !updateOpen
         fun snap() {
             if(!canShoot) return
             lens.view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
@@ -151,7 +153,7 @@ class MainActivity : ComponentActivity() {
                 if(countdown==0) { timer=false; snap() }
             }
         }
-        SideEffect { volume=if(!albumOpen) shutter else null; lens.view.look=look; lens.view.beauty=beauty; lens.view.streaming=!albumOpen && foreground }
+        SideEffect { volume=if(!albumOpen && !updateOpen) shutter else null; lens.view.look=look; lens.view.beauty=beauty; lens.view.streaming=!albumOpen && foreground }
         DisposableEffect(lens) {
             lens.bind()
             onDispose { volume=null; lens.close() }
@@ -170,7 +172,7 @@ class MainActivity : ComponentActivity() {
         val landscape=config.screenWidthDp>config.screenHeightDp
         val lock=lens.shooting || countdown>0
         val top:@Composable ()->Unit={
-            TopBar(lens,settings,timer,landscape,{exposureOpen=false; picking=false; settings=!settings},!lock,
+            TopBar(lens,settings,timer,landscape,updateAvailable,{exposureOpen=false; picking=false; settings=!settings},!lock,
                 stock,picking,{exposureOpen=false; settings=false; picking=!picking})
         }
         val controls:@Composable ()->Unit={
@@ -196,7 +198,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 if(settings) {
-                    Options(beauty,timer,grain,changeGrain,{
+                    Options(beauty,timer,grain,updateAvailable,{ dismissMenus(); updateOpen=true },changeGrain,{
                         beauty=!beauty
                         prefs.edit().putBoolean("beauty",beauty).apply()
                     },{ timer=!timer },{settings=false})

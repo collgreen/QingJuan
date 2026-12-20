@@ -2,7 +2,7 @@
 
 一台打开就能拍的 Android 胶片相机。选一卷喜欢的颜色，拍照时只管构图和光线。取景、照片显影和人像补光都在手机上完成。
 
-[下载 0.7.3 试拍版](https://github.com/collgreen/QingJuan/releases/tag/v0.7.3) · [查看取景和相册](docs/album-073.png) · [参与讨论或反馈问题](https://github.com/collgreen/QingJuan/issues)
+[下载 0.7.4 试拍版](https://github.com/collgreen/QingJuan/releases/tag/v0.7.4) · [加速下载 APK](https://gh-proxy.org/https://github.com/collgreen/QingJuan/releases/download/v0.7.4/QingJuan-0.7.4.apk) · [查看取景和相册](docs/album-073.png) · [参与讨论或反馈问题](https://github.com/collgreen/QingJuan/issues)
 
 **Android 10+ · OpenGL ES 3.0 · Kotlin / Jetpack Compose / CameraX**
 
@@ -23,6 +23,21 @@
 <img src="docs/rolls-071.png" alt="选卷" width="245"> <img src="docs/grain-071.png" alt="颗粒开关" width="245">
 
 ![横竖取景和曝光调整](docs/rotation-072.png)
+
+</details>
+
+## 应用内更新
+
+从 0.7.3 或更早版本升级，请先手动覆盖安装 0.7.4。之后打开「更多 → 检查更新」即可查看 GitHub 发布的试拍版或正式版。检查成功后 24 小时内不重复自动检查。发现新版只在菜单上标一个小圆点，点「下载更新」才会下载。首次可能需要在系统设置中允许晴卷安装应用，返回后由 Android 确认安装。
+
+版本列表和安装包来自 [GitHub Releases](https://github.com/collgreen/QingJuan/releases)，依次尝试 `gh-proxy.org`、`gh-proxy.com` 两个第三方加速域名以及 GitHub 直连。镜像可能有缓存或临时不可用。应用核对文件大小、SHA-256、包名、版本和本机签名；自行编译且签名不同的版本不会被官方试拍包覆盖。
+
+<details>
+<summary>维护者：如何发布下一版</summary>
+
+1. 在 `app/build.gradle` 同时递增 `versionCode` 和 `versionName`，版本名使用三段数字（例如 `0.7.5`）。保留原签名密钥，密钥不要提交到 Git。
+2. 运行 `./gradlew assembleTrial lintDebug`，核对安装包签名，在设备上完成验证。当前试拍系列用原发布机器的调试签名，重新生成密钥会中断升级链。
+3. 发布 `v0.7.5` 这样的标签，在同一 GitHub Release 上传 `QingJuan-0.7.5.apk`，提供 SHA256SUMS.txt 供手动核对。应用读取 Releases API 的 `digest`，忽略草稿、无效资源和不规范版本名。在最近十个发布中选择版本号最高的有效包。
 
 </details>
 
@@ -64,6 +79,6 @@ python tools/check_print.py
 
 ## 隐私与许可
 
-应用无需登录，不申请联网或全相册读取权限。人脸检测使用随应用打包的 Google ML Kit 模型。反馈问题时附上机型、Android 版本、胶卷和复现步骤即可。
+应用无需登录或全相册读取权限。0.7.4 起增加联网和请求安装应用权限，用于检查与下载新版本。更新请求仅访问公开发布信息与安装包，不发送照片、相册内容或人脸数据。人脸检测使用随应用打包的 Google ML Kit 模型。反馈问题时附上机型、Android 版本、胶卷和复现步骤即可。
 
 晴卷原创代码采用 [Apache License 2.0](LICENSE)。彩色胶片参考数据及其衍生印放表基于 Andrea Volpato 的 [spektrafilm](https://github.com/andreavolpato/spektrafilm)，由晴卷项目修改，采用 [CC BY-SA 4.0](app/src/main/assets/materials/SPEKTRAFILM_LICENSE.txt)。详见[变更记录](app/src/main/assets/materials/CHANGELOG.txt)与[第三方说明](THIRD_PARTY.md)。
