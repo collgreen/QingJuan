@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.npy binary
+*.png binary
+*.rgb binary
+*.rgba binary
+*.webp binary
+app/src/main/assets/materials/SPEKTRAFILM_LICENSE.txt -text

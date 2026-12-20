@@ -1,0 +1,46 @@
+# Local IDE / build state
+/.gradle/
+/.kotlin/
+/.idea/
+**/build/
+local.properties
+*.iml
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+
+# Local signing, deployment and machine settings
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+*.apk
+*.aab
+*.apks
+
+# Private captures, release binaries and internal test notes
+/dist/
+/README.local.md
+/docs/GT8Pro-*
+!/docs/GT8Pro-0.7.1-color.csv
+/docs/Android胶片相机设计与开发计划.md
+/docs/迭代路线与室内样片复查.md
+/docs/camera-flow.png
+/docs/portrait-test.png
+/docs/rolls-070.png
+/docs/screens.png
+/tools/compare_lenses.py
+*.jpg
+*.jpeg
+*.heic
+*.dng

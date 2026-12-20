@@ -1,0 +1,52 @@
+Hikari / 晴卷 0.7.1 — colour-first prints and optional grain
+
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0. Modified by the Hikari (晴卷) project.
+Same SpektraLab revision and chart measurement as below. New charts and
+adapted colour print tables are distributed under CC BY-SA 4.0:
+- gold200_endura_srgb.npy -> gold200.rgb: kodak_gold_200 + kodak_portra_endura
+- ektar100_endura_srgb.npy -> ektar100.rgb: kodak_ektar_100 + kodak_portra_endura
+- pro400h_crystal_srgb.npy -> pro400h.rgb: fujifilm_pro_400h + fujifilm_crystal_archive_typeii
+- velvia100_scan_srgb.npy -> velvia100.rgb: fujifilm_velvia_100 (positive scan)
+- vision500t_2383_srgb.npy -> vision500t.rgb: kodak_vision3_500t + kodak_2383
+Portra, UltraMax and C200 prints are recalibrated. Daily retains 0.7.0.
+A separate, original monochrome response (silver.rgb) is not a branded stock.
+The app uses the same spatial model with optional synthetic grain.
+
+Hikari / 晴卷 0.7.0 — selectable mobile print profiles
+
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0. Modified by the Hikari (晴卷) project.
+Same SpektraLab revision, sampling conditions and licensing as 0.6.1 below.
+- daily: the unchanged 0.6.1 paper.rgb.
+- portra400.rgb: kodak_portra_400 with kodak_portra_endura.
+- ultramax400.rgb: kodak_ultramax_400 with kodak_portra_endura;
+  sampled as ultramax400_endura_srgb.npy.
+- c200.rgb: fujifilm_c200 with fujifilm_crystal_archive_typeii;
+  sampled as c200_crystal_srgb.npy.
+The sampled charts and adapted print tables are CC BY-SA 4.0. The mobile
+prints use distinct tone and colour balances with smooth highlight and
+shadow protection. Grain and halation strengths are creative adjustments.
+
+Hikari / 晴卷 0.6.1 — 2026-12-20
+
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Material profiles and derived tables licensed CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Modified by the Hikari (晴卷) project.
+
+Reference engine: SpektraLab by JamesQiu2005 and contributors
+https://github.com/JamesQiu2005/SpektraLab/tree/8c8a8802ad4a09e55e679a3f1262ceec449f8ba2
+Material identifiers: kodak_portra_400 and kodak_portra_endura.
+
+Hikari rendered a 17^3 sRGB patch lattice with the offline SpektraLab Vulkan
+engine, fixed exposure and disabled grain, glare and halation. The resulting
+portra400_endura_srgb.npy (offline) and the adapted paper.rgb (in the app)
+are released under CC BY-SA 4.0. Hikari models its own input negative and
+uses a bounded correction for already rendered camera JPEGs, retaining white
+headroom, a stable toe, and its own spatial development and film grain.
+Neither the original program nor its raw profiles are embedded in the app.
+See SPEKTRAFILM_LICENSE.txt for the unmodified license and attribution terms.
